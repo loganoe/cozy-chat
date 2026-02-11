@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Chat ☕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Join Modal -->
+  <div id="join-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1>☕ Cozy Chat</h1>
+        <p class="tagline">A warm place for conversations</p>
+      </div>
+      <form id="join-form">
+        <div class="input-group">
+          <label for="username">What shall we call you?</label>
+          <input type="text" id="username" placeholder="Enter your name..." autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn-primary">Enter the Chatroom</button>
+      </form>
+      <p class="vintage-text">~ Est. 2024 ~</p>
+    </div>
+  </div>
+
+  <!-- Main Chat Interface -->
+  <div id="chat-container" class="hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h2>☕ Cozy Chat</h2>
+        <p class="tagline">A warm place for conversations</p>
+      </div>
+      <div class="online-section">
+        <h3>Present Company <span id="user-count">(0)</span></h3>
+        <ul id="users-list"></ul>
+      </div>
+      <div class="sidebar-footer">
+        <p class="vintage-text">~ Warm conversations ~</p>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main id="chat-main">
+      <header id="chat-header">
+        <h2>The Drawing Room</h2>
+        <p>A cozy space for conversation</p>
+      </header>
+      
+      <div id="messages-container">
+        <div id="messages"></div>
+        <div id="typing-indicator" class="typing-indicator hidden">
+          <span class="typing-dots">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="typing-text">Someone is writing...</span>
+        </div>
+      </div>
+
+      <form id="message-form">
+        <div class="input-wrapper">
+          <input type="text" id="message-input" placeholder="Share your thoughts..." autocomplete="off">
+          <button type="submit" class="send-btn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
